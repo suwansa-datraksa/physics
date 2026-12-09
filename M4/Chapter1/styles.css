@@ -639,6 +639,28 @@ body {
 .result-score { font-size:4.5rem; font-weight:800; color:var(--indigo); }
 .result-msg  { font-size:1.3rem; font-weight:700; margin:1rem 0; color:var(--text); }
 .result-sub  { color:var(--text-muted); font-weight:600; margin-bottom:2rem; }
+.result-set  { display:inline-block; margin-top:0.5rem; padding:0.3rem 1rem; border-radius:50px; background:#eef2ff; color:var(--indigo); font-weight:800; font-size:0.9rem; }
+.result-actions { display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; }
+
+/* Quiz set tabs */
+.quiz-set-tabs {
+  display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;
+  max-width:1200px; margin:0 auto 1.5rem;
+}
+.quiz-set-tab {
+  min-width:200px; display:flex; flex-direction:column; align-items:center; gap:0.15rem;
+  padding:0.9rem 1.4rem; border-radius:var(--radius);
+  border:2px solid rgba(99,102,241,0.25); background:var(--surface);
+  color:var(--text-muted); font-family:'Sarabun',sans-serif; cursor:pointer;
+  transition:var(--transition); box-shadow:var(--shadow-sm);
+}
+.quiz-set-tab:hover { border-color:var(--indigo); color:var(--indigo); transform:translateY(-2px); box-shadow:var(--shadow); }
+.quiz-set-tab.active {
+  background:linear-gradient(135deg, var(--indigo), var(--violet));
+  color:#fff; border-color:transparent; box-shadow:0 6px 22px rgba(99,102,241,0.35);
+}
+.qs-title { font-size:1.05rem; font-weight:800; }
+.qs-sub   { font-size:0.82rem; font-weight:600; opacity:0.85; }
 
 /* ===== MEASURING INSTRUMENTS SECTION ===== */
 .inst-tabs {
