@@ -61,10 +61,23 @@
         <p class="credit">จัดทำโดย ครูสุวรรณษา เดชรักษา</p>
       </div>
       <div class="hero-visual" aria-label="ภาพจำลองการเคลื่อนที่แนวตรง">
-        <canvas id="heroCanvas" width="760" height="460"></canvas>
-        <div class="hero-readout">
-          <span>ตำแหน่ง x</span>
-          <strong id="heroX">0.0 m</strong>
+        <div class="hero-sim-bar">
+          <div class="sim-presets" role="group" aria-label="เลือกรูปแบบการเคลื่อนที่">
+            <button type="button" class="sim-preset-btn active" data-hero-mode="shm">ไป–กลับ</button>
+            <button type="button" class="sim-preset-btn" data-hero-mode="constV">เร็วคงตัว</button>
+            <button type="button" class="sim-preset-btn" data-hero-mode="constA">เร่งคงตัว</button>
+          </div>
+          <div class="sim-actions">
+            <button type="button" id="heroPlayBtn" class="sim-btn sim-btn-primary">⏸ หยุด</button>
+            <button type="button" id="heroResetBtn" class="sim-btn" title="เริ่มใหม่">↺</button>
+          </div>
+        </div>
+        <canvas id="heroCanvas" class="sim-canvas sim-canvas-hero"></canvas>
+        <div class="hero-telemetry">
+          <div class="sim-metric m-navy"><span>เวลา t</span><strong id="heroT">0.0 s</strong></div>
+          <div class="sim-metric m-blue"><span>ตำแหน่ง x</span><strong id="heroX">0.0 m</strong></div>
+          <div class="sim-metric m-teal"><span>ความเร็ว v</span><strong id="heroV">+0.0 m/s</strong></div>
+          <div class="sim-metric m-red"><span>ความเร่ง a</span><strong id="heroA">0.0 m/s²</strong></div>
         </div>
       </div>
     </section>
@@ -157,18 +170,31 @@
       </div>
       <div class="interactive-panel">
         <div class="panel-header">
-          <h3>ลองเปลี่ยนตำแหน่ง</h3>
-          <output id="positionValue">x = 2.0 m</output>
+          <h3>สำรวจตำแหน่งและจุดอ้างอิง</h3>
+          <output id="positionValue">x = +4.0 m</output>
         </div>
-        <div class="track" aria-hidden="true">
-          <div class="axis-line"></div>
-          <div class="origin-marker">0</div>
-          <div id="positionCar" class="car"></div>
+        <div class="sim-toolbar">
+          <div class="sim-presets" role="group" aria-label="เลือกจุดอ้างอิง">
+            <button type="button" class="sim-preset-btn" data-ref="-4">จุดอ้างอิง: ป้ายรถเมล์</button>
+            <button type="button" class="sim-preset-btn active" data-ref="0">จุดอ้างอิง: เสาไฟ (0)</button>
+            <button type="button" class="sim-preset-btn" data-ref="4">จุดอ้างอิง: ต้นไม้</button>
+          </div>
+          <div class="sim-toggles">
+            <label class="sim-toggle-chip"><input type="checkbox" id="posFlipAxis" /> กลับทิศ +x ไปซ้าย</label>
+            <label class="sim-toggle-chip"><input type="checkbox" id="posShowPerson" checked /> แสดงคน (ตัวอย่างตำรา)</label>
+          </div>
         </div>
-        <label class="control">
-          ตำแหน่งบนแกน x
-          <input id="positionSlider" type="range" min="-10" max="10" value="2" step="0.5" />
-        </label>
+        <canvas id="positionCanvas" class="sim-canvas sim-canvas-sm"></canvas>
+        <div class="sim-controls-grid" style="margin-top:14px">
+          <label class="control">
+            <span class="control-head">
+              <span>ตำแหน่งรถ (ลากรถบนภาพหรือเลื่อนแถบ)</span>
+              <span class="val-pill" id="positionWorldReadout">โลกจริง +4.0 m</span>
+            </span>
+            <input id="positionSlider" type="range" min="-10" max="10" value="4" step="0.5" />
+          </label>
+        </div>
+        <div id="positionInsight" class="sim-callout info"></div>
       </div>
     </section>
 
@@ -224,18 +250,41 @@
       </div>
       <div class="interactive-panel">
         <div class="panel-header">
-          <h3>เดินไปแล้วกลับ</h3>
-          <output id="walkOutput">ระยะทาง 10 m, การกระจัด 2 m</output>
+          <h3>ระยะทาง vs การกระจัด</h3>
+          <output id="walkOutput">ระยะทาง 10 m | การกระจัด +2 m</output>
         </div>
-        <canvas id="walkCanvas" width="760" height="280"></canvas>
-        <div class="two-controls">
+        <div class="sim-toolbar">
+          <div class="sim-presets" role="group" aria-label="ชุดตัวอย่างการเดิน">
+            <button type="button" class="sim-preset-btn" data-walk-preset="textbook">ตัวอย่าง 2.1 (สสวท.)</button>
+            <button type="button" class="sim-preset-btn active" data-walk-preset="default">เดินไป–กลับ</button>
+            <button type="button" class="sim-preset-btn" data-walk-preset="roundtrip">กลับจุดเดิม (Δx = 0)</button>
+            <button type="button" class="sim-preset-btn" data-walk-preset="oneway">ทิศทางเดียว (s = |Δx|)</button>
+          </div>
+          <div class="sim-actions">
+            <button type="button" id="walkPlayBtn" class="sim-btn sim-btn-primary">▶ จำลองการเดิน</button>
+            <button type="button" id="walkResetBtn" class="sim-btn">↺ แสดงผลรวม</button>
+          </div>
+        </div>
+        <canvas id="walkCanvas" class="sim-canvas sim-canvas-md"></canvas>
+        <div class="sim-telemetry">
+          <div class="sim-metric m-navy"><span>ตำแหน่งเริ่มต้น xᵢ</span><strong id="walkXiVal">0 m</strong></div>
+          <div class="sim-metric m-navy"><span>ตำแหน่งสุดท้าย x_f</span><strong id="walkXfVal">+2 m</strong></div>
+          <div class="sim-metric m-amber"><span>ระยะทางรวม s</span><strong id="walkDistVal">10 m</strong></div>
+          <div class="sim-metric m-teal"><span>การกระจัด Δx</span><strong id="walkDispVal">+2 m</strong></div>
+          <div class="sim-metric m-green"><span>เปรียบเทียบ</span><strong id="walkRelVal">s &gt; |Δx|</strong></div>
+        </div>
+        <div class="three-controls">
           <label class="control">
-            เดินไปทาง +x
-            <input id="walkForward" type="range" min="0" max="14" value="6" step="1" />
+            <span class="control-head"><span>จุดเริ่ม xᵢ</span><span class="val-pill" id="walkStartReadout">0 m</span></span>
+            <input id="walkStart" type="range" min="-10" max="10" value="0" step="1" />
           </label>
           <label class="control">
-            เดินกลับทาง −x
-            <input id="walkBack" type="range" min="0" max="14" value="4" step="1" />
+            <span class="control-head"><span>เดินช่วงที่ 1 (Δx₁)</span><span class="val-pill" id="walkSeg1Readout">+6 m</span></span>
+            <input id="walkSeg1" type="range" min="-12" max="12" value="6" step="1" />
+          </label>
+          <label class="control">
+            <span class="control-head"><span>เดินช่วงที่ 2 (Δx₂)</span><span class="val-pill" id="walkSeg2Readout">−4 m</span></span>
+            <input id="walkSeg2" type="range" min="-16" max="16" value="-4" step="1" />
           </label>
         </div>
       </div>
@@ -334,16 +383,76 @@
         </div>
       </div>
       <div class="interactive-panel">
-        <div class="panel-header">
-          <h3>คำนวณเร็วเฉลี่ย</h3>
-          <output id="speedOutput">อัตราเร็วเฉลี่ย 2.50 m/s, ความเร็วเฉลี่ย 0.50 m/s</output>
+        <div class="sub-tabs" role="tablist" aria-label="เลือกเครื่องมือบทที่ 2.3">
+          <button type="button" class="sub-tab active" data-vel-tab="calc">คำนวณอัตราเร็ว vs ความเร็วเฉลี่ย</button>
+          <button type="button" class="sub-tab" data-vel-tab="ticker">จำลองเครื่องเคาะสัญญาณเวลา (50 Hz)</button>
         </div>
-        <div class="calculator-grid">
-          <label>ระยะทางรวม (m)<input id="distanceInput" type="number" value="20" min="0" step="1" /></label>
-          <label>การกระจัด (m)<input id="dispInput" type="number" value="4" step="1" /></label>
-          <label>เวลา (s)<input id="timeInput" type="number" value="8" min="0.1" step="0.1" /></label>
+
+        <div id="velPaneCalc">
+          <div class="panel-header">
+            <h3>คำนวณเร็วเฉลี่ยและความเร็วเฉลี่ย</h3>
+            <output id="speedOutput">อัตราเร็วเฉลี่ย 2.50 m/s, ความเร็วเฉลี่ย +0.50 m/s</output>
+          </div>
+          <div class="sim-toolbar">
+            <div class="sim-presets" role="group" aria-label="ตัวอย่างคำนวณความเร็ว">
+              <button type="button" class="sim-preset-btn active" data-speed-preset="default">ทั่วไป (s=20, Δx=+4)</button>
+              <button type="button" class="sim-preset-btn" data-speed-preset="ex21">ตัวอย่าง 2.1 (s=20, Δx=−12)</button>
+              <button type="button" class="sim-preset-btn" data-speed-preset="loop">วนกลับจุดเดิม (Δx=0)</button>
+              <button type="button" class="sim-preset-btn" data-speed-preset="straight">ไม่กลับทิศ (s=|Δx|)</button>
+            </div>
+          </div>
+          <div class="calculator-grid">
+            <label>ระยะทางรวม s (m)<input id="distanceInput" type="number" value="20" min="0" step="1" /></label>
+            <label>การกระจัด Δx (m)<input id="dispInput" type="number" value="4" step="1" /></label>
+            <label>ช่วงเวลา Δt (s)<input id="timeInput" type="number" value="8" min="0.1" step="0.1" /></label>
+          </div>
+          <div id="speedWarning" class="sim-callout warn" hidden>
+            <span>⚠️ ในทางฟิสิกส์ ระยะทางต้องไม่น้อยกว่าขนาดการกระจัด (s ≥ |Δx|)</span>
+            <button type="button" id="fixSpeedBtn" class="sim-btn sim-btn-sm">ปรับ s = |Δx|</button>
+          </div>
+          <canvas id="speedCanvas" class="sim-canvas sim-canvas-sm" style="margin-top:12px"></canvas>
+          <p class="note">สังเกตว่าเมื่อวัตถุเดินวนกลับจุดเดิม: ระยะทางไม่เป็นศูนย์ แต่การกระจัดเป็นศูนย์ ทำให้อัตราเร็วเฉลี่ย &gt; 0 ขณะที่ความเร็วเฉลี่ย = 0</p>
         </div>
-        <p class="note">สังเกตว่าเดินวนกลับมาจุดเดิมได้: ระยะทางไม่เป็นศูนย์ แต่การกระจัดอาจเป็นศูนย์</p>
+
+        <div id="velPaneTicker" hidden>
+          <div class="panel-header">
+            <h3>จำลองเครื่องเคาะสัญญาณเวลา (50 ครั้ง/วินาที)</h3>
+            <output id="tickerOutput">Δt ต่อช่วงจุด = 0.02 s</output>
+          </div>
+          <div class="sim-toolbar">
+            <div class="sim-presets" role="group" aria-label="ตัวอย่างแถบกระดาษ">
+              <button type="button" class="sim-preset-btn active" data-ticker-preset="ex23">ตัวอย่าง 2.3 (62.5 cm/s)</button>
+              <button type="button" class="sim-preset-btn" data-ticker-preset="accel">เร่งความเร็ว (+a)</button>
+              <button type="button" class="sim-preset-btn" data-ticker-preset="decel">ช้าลง (−a)</button>
+            </div>
+            <div class="sim-actions">
+              <button type="button" id="tickerPlayBtn" class="sim-btn sim-btn-primary">▶ ปล่อยรถดึงแถบกระดาษ</button>
+              <button type="button" id="tickerResetBtn" class="sim-btn">↺ แสดงจุดทั้งหมด</button>
+            </div>
+          </div>
+          <canvas id="tickerCanvas" class="sim-canvas sim-canvas-md"></canvas>
+          <div class="sim-telemetry">
+            <div class="sim-metric m-blue"><span>ความเร็วเฉลี่ยทั้งแถบ</span><strong id="tickerAvgVal">62.5 cm/s</strong></div>
+            <div class="sim-metric m-amber"><span>ระยะ Δx<sub>ac</sub> (2 ช่วง = 0.04 s)</span><strong id="tickerDxAcVal">2.50 cm</strong></div>
+            <div class="sim-metric m-teal"><span>ความเร็วขณะหนึ่ง ณ จุด b</span><strong id="tickerVbVal">62.5 cm/s (0.625 m/s)</strong></div>
+            <div class="sim-metric m-navy"><span>ค่าทฤษฎี v(t<sub>b</sub>)</span><strong id="tickerExactVal">62.5 cm/s</strong></div>
+          </div>
+          <div class="three-controls">
+            <label class="control">
+              <span class="control-head"><span>ความเร็วต้น u</span><span class="val-pill" id="tickerUReadout">62.5 cm/s</span></span>
+              <input id="tickerU" type="range" min="10" max="120" value="62.5" step="2.5" />
+            </label>
+            <label class="control">
+              <span class="control-head"><span>ความเร่ง a</span><span class="val-pill" id="tickerAReadout">0 cm/s²</span></span>
+              <input id="tickerA" type="range" min="-350" max="350" value="0" step="10" />
+            </label>
+            <label class="control">
+              <span class="control-head"><span>เลือกจุด b (คลิกจุดได้)</span><span class="val-pill" id="tickerDotReadout">จุด 5</span></span>
+              <input id="tickerDot" type="range" min="1" max="10" value="5" step="1" />
+            </label>
+          </div>
+          <div id="tickerInsight" class="sim-callout info"></div>
+        </div>
       </div>
     </section>
 
@@ -389,15 +498,30 @@
       </div>
       <div class="interactive-panel">
         <div class="panel-header">
-          <h3>ความเร่งเฉลี่ย</h3>
-          <output id="accelOutput">a = 1.50 m/s²</output>
+          <h3>ความเร่งและทิศการเคลื่อนที่</h3>
+          <output id="accelOutput">a = +2.00 m/s²</output>
         </div>
-        <div class="calculator-grid">
+        <div class="sim-toolbar">
+          <div class="sim-presets" role="group" aria-label="กรณีศึกษาความเร่ง">
+            <button type="button" class="sim-preset-btn active" data-accel-preset="pos_fast">เร่งไปขวา (+v, +a)</button>
+            <button type="button" class="sim-preset-btn" data-accel-preset="pos_slow">เบรกขณะไปขวา (+v, −a)</button>
+            <button type="button" class="sim-preset-btn" data-accel-preset="neg_fast">เร่งถอยหลัง (−v, −a)</button>
+            <button type="button" class="sim-preset-btn" data-accel-preset="neg_slow">เบรกขณะถอยหลัง (−v, +a)</button>
+            <button type="button" class="sim-preset-btn" data-accel-preset="turn">ช้าลงแล้วกลับทิศ</button>
+          </div>
+          <div class="sim-actions">
+            <button type="button" id="accelPlayBtn" class="sim-btn sim-btn-primary">▶ เล่น</button>
+            <button type="button" id="accelResetBtn" class="sim-btn">↺ รีเซ็ต</button>
+            <label class="sim-toggle-chip"><input type="checkbox" id="accelStrobe" checked /> ภาพซ้อน (Strobe)</label>
+          </div>
+        </div>
+        <canvas id="accelCanvas" class="sim-canvas sim-canvas-md"></canvas>
+        <div class="calculator-grid" style="margin-top:14px">
           <label>v<sub>i</sub> (m/s)<input id="viInput" type="number" value="2" step="0.5" /></label>
           <label>v<sub>f</sub> (m/s)<input id="vfInput" type="number" value="14" step="0.5" /></label>
-          <label>Δt (s)<input id="dtInput" type="number" value="8" min="0.1" step="0.1" /></label>
+          <label>Δt (s)<input id="dtInput" type="number" value="6" min="0.1" step="0.1" /></label>
         </div>
-        <p class="note">ลองใส่ v<sub>f</sub> น้อยกว่า v<sub>i</sub> เพื่อดูความเร่งติดลบ (วัตถุช้าลง)</p>
+        <div id="accelInsight" class="sim-callout info"></div>
       </div>
     </section>
 
@@ -484,12 +608,12 @@
                   <td>วัตถุอยู่นิ่ง</td>
                 </tr>
                 <tr>
-                  <td>เส้นโค้งขึ้น (cong up)</td>
-                  <td>ความเร็วเพิ่มขึ้น (เร่ง)</td>
+                  <td>เส้นโค้งหงาย (concave up)</td>
+                  <td>ความชันเพิ่มขึ้น (ความเร่งเป็นบวก, a &gt; 0)</td>
                 </tr>
                 <tr>
-                  <td>เส้นโค้งลง (cong down)</td>
-                  <td>ความเร็วลดลง (หน่วง)</td>
+                  <td>เส้นโค้งคว่ำ (concave down)</td>
+                  <td>ความชันลดลง (ความเร่งเป็นลบ, a &lt; 0)</td>
                 </tr>
                 <tr>
                   <td>จุดเปลี่ยนทิศ (ตำแหน่งสูงสุด)</td>
@@ -569,7 +693,7 @@
                 </tr>
                 <tr>
                   <td>เส้นตรง slope &gt; 0</td>
-                  <td>ความเร่งคงตัวและเป็นบวก (เร็วขึ้น)</td>
+                  <td>ความเร่งคงตัวและเป็นบวก (a &gt; 0)</td>
                 </tr>
                 <tr>
                   <td>เส้นตรง slope &lt; 0</td>
@@ -718,30 +842,79 @@
 
       <!-- Interactive Graph Lab -->
       <div class="graph-lab-section">
-        <h3>🧪 ทดลองเลื่อนค่า — ดูกราฟทั้งสามพร้อมกัน</h3>
+        <h3>🧪 ห้องทดลองกราฟและการเคลื่อนที่ (x-t, v-t, a-t เชื่อมโยงแบบเรียลไทม์)</h3>
         <div class="graph-lab">
-          <div class="graph-controls">
-            <label class="control">ตำแหน่งต้น x<sub>0</sub> (m)<input id="x0Slider" type="range" min="-8" max="8"
-                value="0" step="0.5" /></label>
-            <label class="control">ความเร็วต้น u (m/s)<input id="uSlider" type="range" min="-8" max="8" value="3"
-                step="0.5" /></label>
-            <label class="control">ความเร่ง a (m/s²)<input id="aSlider" type="range" min="-4" max="4" value="1"
-                step="0.25" /></label>
-            <div class="readout-grid">
-              <span>x<sub>0</sub>: <strong id="x0Readout">0</strong></span>
-              <span>u: <strong id="uReadout">3</strong></span>
-              <span>a: <strong id="aReadout">1</strong></span>
+          <div class="sim-toolbar">
+            <div class="sim-presets" role="group" aria-label="ตัวอย่างการเคลื่อนที่">
+              <button type="button" class="sim-preset-btn" data-graph-preset="constV">เร็วคงตัว (a = 0)</button>
+              <button type="button" class="sim-preset-btn" data-graph-preset="accel">เร่งจากหยุดนิ่ง</button>
+              <button type="button" class="sim-preset-btn" data-graph-preset="turn">ช้าลงแล้วกลับทิศ</button>
+              <button type="button" class="sim-preset-btn" data-graph-preset="revAccel">ถอยหลังแล้วเร่ง</button>
+              <button type="button" class="sim-preset-btn" data-graph-preset="freefall">โยนขึ้นแนวดิ่ง (a = −9.8)</button>
             </div>
           </div>
-          <div class="tabs" role="tablist" aria-label="เลือกกราฟ">
-            <button class="tab active" type="button" data-graph="x">ตำแหน่ง-เวลา (x-t)</button>
-            <button class="tab" type="button" data-graph="v">ความเร็ว-เวลา (v-t)</button>
-            <button class="tab" type="button" data-graph="a">ความเร่ง-เวลา (a-t)</button>
+          <div class="graph-controls">
+            <label class="control">
+              <span class="control-head"><span>ตำแหน่งต้น x<sub>0</sub> (m)</span><span class="val-pill" id="x0Readout">0.0</span></span>
+              <input id="x0Slider" type="range" min="-10" max="10" value="0" step="0.5" />
+            </label>
+            <label class="control">
+              <span class="control-head"><span>ความเร็วต้น u (m/s)</span><span class="val-pill" id="uReadout">+3.0</span></span>
+              <input id="uSlider" type="range" min="-12" max="12" value="3" step="0.5" />
+            </label>
+            <label class="control">
+              <span class="control-head"><span>ความเร่ง a (m/s²)</span><span class="val-pill" id="aReadout">+1.00</span></span>
+              <input id="aSlider" type="range" min="-10" max="10" value="1" step="0.25" />
+            </label>
+            <label class="control">
+              <span>ช่วงเวลาสูงสุด t<sub>max</sub></span>
+              <select id="tMaxSelect" class="sim-select">
+                <option value="4">4 วินาที</option>
+                <option value="6">6 วินาที</option>
+                <option value="8" selected>8 วินาที</option>
+                <option value="10">10 วินาที</option>
+              </select>
+            </label>
           </div>
-          <canvas id="graphCanvas"></canvas>
-          <p id="graphHint" class="graph-hint">กราฟ x-t: เส้นโค้งเมื่อมีความเร่ง และความชัน ณ
-            จุดหนึ่งคือความเร็วขณะหนึ่ง
-          </p>
+          <div class="sim-toolbar" style="margin-bottom:4px">
+            <div class="sim-actions">
+              <button type="button" id="graphPlayBtn" class="sim-btn sim-btn-primary">▶ เล่น</button>
+              <button type="button" id="graphResetBtn" class="sim-btn">↺ รีเซ็ต</button>
+              <div class="sim-speed-group" role="group" aria-label="ความเร็วในการจำลอง">
+                <button type="button" class="sim-speed-btn" data-graph-speed="0.5">0.5×</button>
+                <button type="button" class="sim-speed-btn active" data-graph-speed="1">1×</button>
+                <button type="button" class="sim-speed-btn" data-graph-speed="2">2×</button>
+              </div>
+            </div>
+            <label class="sim-scrubber">
+              <span>เวลา t: <strong id="graphTimeReadout">2.00 s</strong></span>
+              <input id="graphTimeSlider" type="range" min="0" max="8" value="2" step="0.05" />
+            </label>
+          </div>
+          <div class="sim-toolbar" style="margin-bottom:2px">
+            <div class="tabs" role="tablist" aria-label="เลือกมุมมองกราฟ">
+              <button class="tab active" type="button" data-graph="all">ทั้ง 3 กราฟพร้อมกัน</button>
+              <button class="tab" type="button" data-graph="x">ตำแหน่ง-เวลา (x-t)</button>
+              <button class="tab" type="button" data-graph="v">ความเร็ว-เวลา (v-t)</button>
+              <button class="tab" type="button" data-graph="a">ความเร่ง-เวลา (a-t)</button>
+            </div>
+            <div class="sim-toggles">
+              <label class="sim-toggle-chip"><input type="checkbox" id="graphShowTangent" checked /> เส้นสัมผัส x-t</label>
+              <label class="sim-toggle-chip"><input type="checkbox" id="graphShowArea" checked /> พื้นที่ใต้กราฟ v-t, a-t</label>
+              <label class="sim-toggle-chip"><input type="checkbox" id="graphShowVectors" checked /> เวกเตอร์ v, a</label>
+            </div>
+          </div>
+          <canvas id="graphTrackCanvas" class="sim-canvas sim-canvas-track" aria-label="รางจำลองการเคลื่อนที่แนวตรงที่สัมพันธ์กับกราฟ"></canvas>
+          <canvas id="graphCanvas" class="sim-canvas sim-canvas-lg" aria-label="กราฟตำแหน่ง ความเร็ว และความเร่งกับเวลา"></canvas>
+          <div class="sim-telemetry" style="margin:2px 0 0">
+            <div class="sim-metric m-navy"><span>เวลา t</span><strong id="gTelT">2.00 s</strong></div>
+            <div class="sim-metric m-blue"><span>ตำแหน่ง x(t)</span><strong id="gTelX">+8.00 m</strong></div>
+            <div class="sim-metric m-blue"><span>การกระจัด Δx</span><strong id="gTelDx">+8.00 m</strong></div>
+            <div class="sim-metric m-amber"><span>ระยะทาง s</span><strong id="gTelDist">8.00 m</strong></div>
+            <div class="sim-metric m-teal"><span>ความเร็ว v(t)</span><strong id="gTelV">+5.00 m/s</strong></div>
+            <div class="sim-metric m-red"><span>ความเร่ง a</span><strong id="gTelA">+1.00 m/s²</strong></div>
+          </div>
+          <p id="graphHint" class="sim-callout info" style="margin-top:0"></p>
         </div>
       </div>
     </section>
@@ -784,7 +957,6 @@
             <div class="eq-vars">ใช้เมื่อ: รู้ \(u_x, a_x, \Delta x\) → หา \(v_x\) (หรือกลับกัน)</div>
           </div>
         </div>
-
         <p class="variable-note">
           <strong>คำอธิบายตัวแปรทั้งหมด:</strong>
           \(u_x\) = ความเร็วต้นในแนวแกน x (m/s) &nbsp;|&nbsp;
@@ -793,6 +965,26 @@
           \(t\) = เวลา (s) &nbsp;|&nbsp;
           \(\Delta x\) = การกระจัดในแนวแกน x (m)
         </p>
+        <div class="eq-card">
+          <div class="eq-label">
+            <h3>สรุปสมการทั้ง 4 (รูปย่อ)</h3>
+          </div>
+          \[v = u + a t\]
+          \[s = \left(\frac{u + v}{2}\right)t\]
+          \[s = u t + \frac{1}{2}a t^2\]
+          \[v^2 = u^2 + 2as\]
+        </div>
+        <div class="var-desc">
+          <strong>โดยสัญลักษณ์รูปย่อ:</strong>
+          <ul>
+            <li>\(u\) = ความเร็วต้น (m/s)</li>
+            <li>\(v\) = ความเร็วปลาย (m/s)</li>
+            <li>\(a\) = ความเร่งคงตัว (m/s²)</li>
+            <li>\(t\) = เวลา (s)</li>
+            <li>\(s\) = การกระจัด (m)</li>
+          </ul>
+          สมการทั้ง 4 นี้ใช้ได้เฉพาะเมื่อ <strong>ความเร่งมีค่าคงตัว</strong> เท่านั้น
+        </div>
       </article>
 
       <!-- Calculators -->
@@ -813,24 +1005,57 @@
             <label>t (s)<input id="constT" type="number" value="6" min="0" step="0.5" /></label>
           </div>
           <output id="constOutput" class="answer-box">x = 30.00 m</output>
+          <div id="constSteps" class="solver-steps"></div>
         </article>
         <article class="equation-card">
-          <h3>ความเร่งคงตัว</h3>
-          <p>ใช้เมื่อความเร่งมีค่าคงตัวตลอดช่วงเวลา</p>
-          <div class="formula-box compact">
-            \[v_x = u_x + a_x t\]
-            \[\Delta x = u_x t + \tfrac{1}{2}a_x t^2\]
+          <h3>เครื่องคำนวณ 4 สมการหลัก (ความเร่งคงตัว)</h3>
+          <p>เลือก <strong>3 ตัวแปรที่ทราบค่า</strong> แล้วกรอกตัวเลข ระบบจะเลือกสมการที่เหมาะสมเพื่อหาอีก 2 ตัวแปรที่เหลือให้ทันที</p>
+          <div class="sim-presets" style="margin-top:10px" role="group" aria-label="ชุดโจทย์ตัวอย่าง">
+            <button type="button" class="sim-preset-btn active" data-kin-preset="uat">รู้ u, a, t</button>
+            <button type="button" class="sim-preset-btn" data-kin-preset="uvt">รู้ u, v, t</button>
+            <button type="button" class="sim-preset-btn" data-kin-preset="uadx">รู้ u, a, Δx (ไม่มี t)</button>
+            <button type="button" class="sim-preset-btn" data-kin-preset="brake">ตัวอย่าง 2.14 (รถเบรก)</button>
+            <button type="button" class="sim-preset-btn" data-kin-preset="uvdx">รู้ u, v, Δx</button>
           </div>
-          <p class="variable-note">
-            \(u_x\) = ความเร็วต้น (m/s), \(a_x\) = ความเร่ง (m/s²),
-            \(t\) = เวลา (s), \(\Delta x\) = การกระจัด (m)
-          </p>
-          <div class="calculator-grid">
-            <label>u (m/s)<input id="kinU" type="number" value="2" step="0.5" /></label>
-            <label>a (m/s²)<input id="kinA" type="number" value="1.5" step="0.25" /></label>
-            <label>t (s)<input id="kinT" type="number" value="4" min="0" step="0.5" /></label>
+          <div class="solver-var-grid">
+            <div class="solver-var-card is-known" data-var="u">
+              <div class="solver-var-head">
+                <span class="solver-var-name">u (m/s)</span>
+                <button type="button" class="solver-var-toggle" data-toggle-var="u">ทราบค่า</button>
+              </div>
+              <input id="kinU" type="number" value="2" step="0.5" />
+            </div>
+            <div class="solver-var-card is-solved" data-var="v">
+              <div class="solver-var-head">
+                <span class="solver-var-name">v (m/s)</span>
+                <button type="button" class="solver-var-toggle" data-toggle-var="v">คำนวณหา</button>
+              </div>
+              <input id="kinV" type="number" value="8" step="0.5" readonly />
+            </div>
+            <div class="solver-var-card is-known" data-var="a">
+              <div class="solver-var-head">
+                <span class="solver-var-name">a (m/s²)</span>
+                <button type="button" class="solver-var-toggle" data-toggle-var="a">ทราบค่า</button>
+              </div>
+              <input id="kinA" type="number" value="1.5" step="0.25" />
+            </div>
+            <div class="solver-var-card is-known" data-var="t">
+              <div class="solver-var-head">
+                <span class="solver-var-name">t (s)</span>
+                <button type="button" class="solver-var-toggle" data-toggle-var="t">ทราบค่า</button>
+              </div>
+              <input id="kinT" type="number" value="4" min="0" step="0.5" />
+            </div>
+            <div class="solver-var-card is-solved" data-var="dx">
+              <div class="solver-var-head">
+                <span class="solver-var-name">Δx (m)</span>
+                <button type="button" class="solver-var-toggle" data-toggle-var="dx">คำนวณหา</button>
+              </div>
+              <input id="kinDx" type="number" value="20" step="0.5" readonly />
+            </div>
           </div>
-          <output id="kinOutput" class="answer-box">v = 8.00 m/s, Δx = 20.00 m</output>
+          <output id="kinOutput" class="answer-box">v = +8.00 m/s | Δx = +20.00 m</output>
+          <div id="kinSteps" class="solver-steps"></div>
         </article>
       </div>
     </section>
@@ -893,14 +1118,59 @@
       </div>
       <div class="interactive-panel">
         <div class="panel-header">
-          <h3>ทดลองปล่อยวัตถุ</h3>
-          <output id="fallOutput">t = 2.0 s, ระยะตก 19.60 m, v = 19.60 m/s ลง</output>
+          <h3>ห้องทดลองการเคลื่อนที่แนวดิ่งและการตกเสรี</h3>
+          <output id="fallOutput">t = 0.00 s | y = 50.0 m | v_y = 0.00 m/s</output>
         </div>
-        <canvas id="fallCanvas" width="760" height="420"></canvas>
-        <label class="control">
-          เวลาในการตก
-          <input id="fallTime" type="range" min="0" max="5" value="2" step="0.1" />
-        </label>
+        <div class="sub-tabs" role="tablist" aria-label="เลือกโหมดการตกเสรี">
+          <button type="button" class="sub-tab active" data-fall-mode="drop">ปล่อยตกอิสระ (u = 0)</button>
+          <button type="button" class="sub-tab" data-fall-mode="throwUp">โยนขึ้นแนวดิ่ง (u &gt; 0)</button>
+          <button type="button" class="sub-tab" data-fall-mode="throwDown">โยนลงแนวดิ่ง (u &lt; 0)</button>
+          <button type="button" class="sub-tab" data-fall-mode="galileo">เทียบมวล 2 วัตถุ (กาลิเลโอ)</button>
+        </div>
+        <div class="sim-toolbar">
+          <div class="sim-presets" role="group" aria-label="เลือกความโน้มถ่วงของดาว">
+            <button type="button" class="sim-preset-btn active" data-gravity="earth">โลก (9.80)</button>
+            <button type="button" class="sim-preset-btn" data-gravity="moon">ดวงจันทร์ (1.62)</button>
+            <button type="button" class="sim-preset-btn" data-gravity="mars">ดาวอังคาร (3.72)</button>
+            <button type="button" class="sim-preset-btn" data-gravity="jupiter">ดาวพฤหัส (24.79)</button>
+          </div>
+          <div class="sim-actions">
+            <button type="button" id="fallPlayBtn" class="sim-btn sim-btn-primary">▶ ปล่อย / โยน</button>
+            <button type="button" id="fallResetBtn" class="sim-btn">↺ รีเซ็ต</button>
+            <div class="sim-speed-group" role="group" aria-label="ความเร็วจำลองตกเสรี">
+              <button type="button" class="sim-speed-btn" data-fall-speed="0.5">0.5×</button>
+              <button type="button" class="sim-speed-btn active" data-fall-speed="1">1×</button>
+            </div>
+          </div>
+        </div>
+        <div class="sim-toggles" style="margin-bottom:10px">
+          <label class="sim-toggle-chip"><input type="checkbox" id="fallStrobe" checked /> ภาพซ้อนทุก 0.5 s</label>
+          <label class="sim-toggle-chip"><input type="checkbox" id="fallAir" /> เปิดแรงต้านอากาศ</label>
+        </div>
+        <canvas id="fallCanvas" class="sim-canvas sim-canvas-fall"></canvas>
+        <div class="sim-telemetry" id="fallTelemetry">
+          <div class="sim-metric m-navy"><span>เวลา t</span><strong id="fallTelT">0.00 s</strong></div>
+          <div class="sim-metric m-blue"><span>ความสูง y (จากพื้น)</span><strong id="fallTelY">50.00 m</strong></div>
+          <div class="sim-metric m-teal"><span>ความเร็ว v<sub>y</sub> (+ ขึ้น)</span><strong id="fallTelV">0.00 m/s</strong></div>
+          <div class="sim-metric m-red"><span>ความเร่ง a<sub>y</sub></span><strong id="fallTelA">−9.80 m/s²</strong></div>
+          <div class="sim-metric m-amber"><span>จุดสูงสุด H<sub>max</sub></span><strong id="fallTelHmax">50.00 m</strong></div>
+          <div class="sim-metric m-green"><span>เวลาตกถึงพื้น</span><strong id="fallTelTground">3.19 s</strong></div>
+        </div>
+        <div class="three-controls">
+          <label class="control">
+            <span class="control-head"><span>ความสูงเริ่มต้น h₀</span><span class="val-pill" id="fallHeightVal">50 m</span></span>
+            <input id="fallHeight" type="range" min="0" max="100" value="50" step="5" />
+          </label>
+          <label class="control">
+            <span class="control-head"><span>ความเร็วต้น u<sub>y</sub> (+ ขึ้น)</span><span class="val-pill" id="fallUVal">0 m/s</span></span>
+            <input id="fallU" type="range" min="-30" max="30" value="0" step="1" />
+          </label>
+          <label class="control">
+            <span class="control-head"><span>เวลา t (s)</span><span class="val-pill" id="fallTimeVal">0.00 s</span></span>
+            <input id="fallTime" type="range" min="0" max="3.19" value="0" step="0.02" />
+          </label>
+        </div>
+        <div id="fallInsight" class="sim-callout info"></div>
       </div>
     </section>
 
