@@ -13,6 +13,7 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="sims.js"></script>
   <script defer src="script.js"></script>
 </head>
 
@@ -25,7 +26,7 @@
         <small>แรงและกฎการเคลื่อนที่</small>
       </span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนูบทเรียน">
+    <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนูบทเรียน" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav class="desktop-nav" aria-label="เมนูหลัก">
@@ -34,9 +35,20 @@
       <a href="#newton">กฎนิวตัน</a>
       <a href="#friction">แรงเสียดทาน</a>
       <a href="#gravity">ความโน้มถ่วง</a>
+      <a href="#problem">ประยุกต์กฎ</a>
       <a href="#quiz">แบบทดสอบ</a>
     </nav>
   </header>
+
+  <nav class="side-nav" id="sideNav" aria-label="เมนูนำทาง">
+    <a href="#force">1. แรงและ FBD</a>
+    <a href="#resultant">2. การหาแรงลัพธ์</a>
+    <a href="#newton">3. กฎการเคลื่อนที่ของนิวตัน</a>
+    <a href="#friction">4. แรงเสียดทาน</a>
+    <a href="#gravity">5. แรงดึงดูดระหว่างมวล</a>
+    <a href="#problem">6. การประยุกต์ใช้กฎ</a>
+    <a href="#quiz">7. แบบทดสอบความรู้</a>
+  </nav>
 
   <main>
     <section class="hero" id="home">
@@ -55,32 +67,65 @@
       </div>
       <div class="hero-lab" aria-label="ภาพจำลองแรงบนวัตถุ">
         <svg viewBox="0 0 520 360" role="img" aria-labelledby="heroSvgTitle">
-          <title id="heroSvgTitle">กล่องบนพื้นราบพร้อมลูกศรแรง</title>
+          <title id="heroSvgTitle">กล่องบนพื้นราบพร้อมเวกเตอร์แรงและสมการกฎนิวตัน</title>
           <defs>
-            <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-              <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"></path>
+            <pattern id="heroGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+              <path d="M 26 0 L 0 0 0 26" fill="none" stroke="#e2edf9" stroke-width="1"></path>
+            </pattern>
+            <pattern id="floorHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#94a3b8" stroke-width="2"></line>
+            </pattern>
+            <linearGradient id="crateGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"></stop>
+              <stop offset="100%" stop-color="#eff6ff"></stop>
+            </linearGradient>
+            <marker id="arrowBlue" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+              <path d="M1,1 L10,5.5 L1,10 Z" fill="#2563eb"></path>
             </marker>
-            <marker id="arrowRed" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-              <path d="M2,2 L10,6 L2,10 Z" fill="#dc2626"></path>
+            <marker id="arrowRed" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+              <path d="M1,1 L10,5.5 L1,10 Z" fill="#dc2626"></path>
             </marker>
-            <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-              <path d="M2,2 L10,6 L2,10 Z" fill="#059669"></path>
+            <marker id="arrowGreen" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+              <path d="M1,1 L10,5.5 L1,10 Z" fill="#059669"></path>
+            </marker>
+            <marker id="arrowAmber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+              <path d="M1,1 L10,5.5 L1,10 Z" fill="#d97706"></path>
             </marker>
           </defs>
-          <rect x="40" y="256" width="440" height="18" rx="9" fill="#dbeafe"></rect>
-          <rect x="205" y="180" width="110" height="76" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="3"></rect>
-          <line x1="260" y1="180" x2="260" y2="78" stroke="#059669" stroke-width="4" marker-end="url(#arrowGreen)">
+          <rect x="0" y="0" width="520" height="360" rx="12" fill="url(#heroGrid)"></rect>
+          <!-- พื้นผิวสัมผัส -->
+          <rect x="34" y="248" width="452" height="16" rx="4" fill="url(#floorHatch)" opacity="0.65"></rect>
+          <line x1="34" y1="248" x2="486" y2="248" stroke="#475569" stroke-width="3"></line>
+          <!-- กล่อง -->
+          <rect x="196" y="164" width="128" height="84" rx="10" fill="url(#crateGrad)" stroke="#0f172a"
+            stroke-width="3"></rect>
+          <text x="260" y="212" text-anchor="middle" fill="#334155" font-size="18" font-weight="800">มวล m</text>
+          <circle cx="260" cy="206" r="5" fill="#0f172a" opacity="0.2"></circle>
+          <!-- แรงแนวฉาก N -->
+          <line x1="260" y1="164" x2="260" y2="68" stroke="#059669" stroke-width="4" marker-end="url(#arrowGreen)">
           </line>
-          <text x="274" y="100">N</text>
-          <line x1="260" y1="256" x2="260" y2="330" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)">
+          <rect x="272" y="76" width="114" height="28" rx="7" fill="rgba(255,255,255,0.92)" stroke="#a7f3d0"></rect>
+          <text x="329" y="95" text-anchor="middle" fill="#047857" font-size="16" font-weight="800">N (แรงแนวฉาก)</text>
+          <!-- น้ำหนัก W = mg -->
+          <line x1="260" y1="248" x2="260" y2="334" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)">
           </line>
-          <text x="276" y="314">W=mg</text>
-          <line x1="315" y1="218" x2="436" y2="218" stroke="#2563eb" stroke-width="4" marker-end="url(#arrowBlue)">
+          <rect x="272" y="294" width="108" height="28" rx="7" fill="rgba(255,255,255,0.92)" stroke="#fecaca"></rect>
+          <text x="326" y="313" text-anchor="middle" fill="#b91c1c" font-size="16" font-weight="800">W = mg</text>
+          <!-- แรงดึง F -->
+          <line x1="324" y1="206" x2="454" y2="206" stroke="#2563eb" stroke-width="4.5" marker-end="url(#arrowBlue)">
           </line>
-          <text x="365" y="202">F</text>
-          <line x1="205" y1="256" x2="112" y2="256" stroke="#dc2626" stroke-width="4" marker-end="url(#arrowRed)">
+          <rect x="352" y="164" width="96" height="28" rx="7" fill="rgba(255,255,255,0.92)" stroke="#bfdbfe"></rect>
+          <text x="400" y="183" text-anchor="middle" fill="#1d4ed8" font-size="16" font-weight="800">F (แรงดึง)</text>
+          <!-- แรงเสียดทาน f -->
+          <line x1="196" y1="245" x2="92" y2="245" stroke="#d97706" stroke-width="4" marker-end="url(#arrowAmber)">
           </line>
-          <text x="124" y="224">f</text>
+          <rect x="64" y="202" width="114" height="28" rx="7" fill="rgba(255,255,255,0.92)" stroke="#fde68a"></rect>
+          <text x="121" y="221" text-anchor="middle" fill="#b45309" font-size="16" font-weight="800">f
+            (แรงเสียดทาน)</text>
+          <!-- สมการสรุป -->
+          <rect x="24" y="20" width="194" height="34" rx="9" fill="#ffffff" stroke="#cfe2fb"></rect>
+          <text x="121" y="42" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="800">∑F = F − f =
+            ma</text>
         </svg>
       </div>
     </section>
@@ -158,22 +203,59 @@
         </article>
       </div>
 
-      <div class="interactive-panel">
-        <div>
-          <h3>เครื่องมือฝึกเขียนแผนภาพวัตถุอิสระ (FBD)</h3>
-          <p>เลือกสถานการณ์ แล้วดูว่าแรงใดควรอยู่ในแผนภาพวัตถุอิสระของวัตถุที่สนใจ</p>
-          <label class="select-label">
-            สถานการณ์
-            <select id="fbdSelect">
-              <option value="table">กล่องวางบนโต๊ะ</option>
-              <option value="pull">กล่องถูกดึงบนพื้นราบมีความฝืด</option>
-              <option value="slope">กล่องบนพื้นเอียง</option>
-              <option value="air">ลูกบอลลอยในอากาศหลังถูกเตะ</option>
-            </select>
-          </label>
-          <div class="note-box" id="fbdNotes"></div>
+      <!-- LAB 01: Free-Body Diagram Lab -->
+      <div class="sim-lab" id="labFbd">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <div class="sim-badge-row">
+              <span class="sim-badge">LAB 01</span>
+              <h3>เครื่องมือฝึกเขียนแผนภาพวัตถุอิสระ (FBD)</h3>
+            </div>
+            <p class="sim-subtitle">เปรียบเทียบภาพสถานการณ์จริงกับ FBD แบบจุด (สสวท.) ปรับมุมและแรง
+              แล้วทดสอบเลือกแรงที่ถูกต้อง</p>
+          </div>
+          <div class="sim-tabs" role="group" aria-label="รูปแบบมุมมอง FBD">
+            <button type="button" class="sim-tab active" id="fbdViewPhysical">ภาพสถานการณ์ + แรง</button>
+            <button type="button" class="sim-tab" id="fbdViewPoint">FBD แบบจุด (สสวท.)</button>
+          </div>
         </div>
-        <svg class="fbd-canvas" id="fbdCanvas" viewBox="0 0 520 360" role="img" aria-label="แผนภาพวัตถุอิสระ"></svg>
+
+        <div class="sim-body">
+          <div class="sim-controls">
+            <label class="select-label">
+              เลือกสถานการณ์ (6 รูปแบบ)
+              <select id="fbdSelect">
+                <option value="table">1. กล่องวางนิ่งบนโต๊ะ</option>
+                <option value="pull">2. กล่องถูกดึงทำมุมบนพื้นราบมีแรงเสียดทาน</option>
+                <option value="slope">3. กล่องบนพื้นเอียง</option>
+                <option value="hanging">4. วัตถุแขวนด้วยเชือก / ลิฟต์ดึงขึ้น-ลง</option>
+                <option value="air">5. ลูกบอลลอยในอากาศหลังถูกเตะ</option>
+                <option value="pulley">6. มวล 2 ก้อนผูกเชือกผ่านรอกบนโต๊ะ</option>
+              </select>
+            </label>
+
+            <div id="fbdDynamicControls" class="sim-controls"></div>
+
+            <div class="sim-toggles">
+              <label class="sim-toggle-pill">
+                <input type="checkbox" id="fbdShowComponents" />
+                แสดงการแตกแรง (องค์ประกอบแกน)
+              </label>
+              <button type="button" class="sim-btn-action" id="fbdQuizToggle">โหมดฝึกเลือกแรง</button>
+            </div>
+
+            <div class="note-box" id="fbdNotes"></div>
+            <div id="fbdQuizPanel" hidden></div>
+          </div>
+
+          <div class="sim-visual-col">
+            <div class="sim-stage">
+              <svg class="fbd-canvas" id="fbdCanvas" viewBox="0 0 560 380" role="img"
+                aria-label="แผนภาพวัตถุอิสระ"></svg>
+            </div>
+            <div class="force-table-wrap" id="fbdForceTable"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -182,7 +264,6 @@
         <h2>การหาแรงลัพธ์ (Resultant Force)</h2>
         <p>แรงหลายแรงที่กระทำต่อวัตถุสามารถแทนด้วยแรงลัพธ์แรงเดียว ซึ่งให้ผลต่อการเคลื่อนที่เท่ากัน</p>
       </div>
-      <!-- วิธีที่ 1: หัวต่อหาง -->
       <div class="two-col">
         <article class="content-card">
           <h3>วิธีที่ 1 — ต่อหัวต่อหาง (Tip-to-Tail)</h3>
@@ -194,9 +275,6 @@
           <div class="mini-diagram">
             <svg viewBox="0 0 420 200">
               <defs>
-                <marker id="arrowDark" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-                  <path d="M1,1 L9,5 L1,9 Z" fill="#0f172a"></path>
-                </marker>
                 <marker id="arrowBlue2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
                   <path d="M1,1 L9,5 L1,9 Z" fill="#2563eb"></path>
                 </marker>
@@ -207,24 +285,20 @@
                   <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"></path>
                 </marker>
               </defs>
-              <!-- F1: จุดเริ่ม (40,150) → (190,150) -->
               <line x1="40" y1="150" x2="186" y2="150" stroke="#2563eb" stroke-width="2.5"
                 marker-end="url(#arrowBlue2)"></line>
-              <text x="105" y="170" fill="#2563eb" font-weight="bold" font-size="14">F₁</text>
-              <!-- F2: ต่อจาก F1 (190,150) → (280,72) -->
+              <text x="105" y="172" fill="#2563eb" font-weight="bold" font-size="15">F₁</text>
               <line x1="190" y1="150" x2="276" y2="76" stroke="#059669" stroke-width="2.5"
                 marker-end="url(#arrowGreen2)"></line>
-              <text x="250" y="130" fill="#059669" font-weight="bold" font-size="14">F₂</text>
-              <!-- FR: จากจุดเริ่ม (40,150) → (280,72) -->
+              <text x="250" y="130" fill="#059669" font-weight="bold" font-size="15">F₂</text>
               <line x1="40" y1="150" x2="274" y2="76" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"
                 marker-end="url(#arrowRed2)"></line>
-              <text x="120" y="95" fill="#dc2626" font-weight="bold" font-size="14">F<tspan dy="3" font-size="10">R
+              <text x="116" y="94" fill="#dc2626" font-weight="bold" font-size="15">F<tspan dy="3" font-size="11">R
                 </tspan>
-                <tspan dy="-3" font-size="14"> (แรงลัพธ์)</tspan>
+                <tspan dy="-3" font-size="15"> (แรงลัพธ์)</tspan>
               </text>
-              <!-- จุดเริ่มต้น -->
               <circle cx="40" cy="150" r="4" fill="#0f172a"></circle>
-              <text x="16" y="168" font-size="12" fill="#64748b">จุดเริ่ม</text>
+              <text x="16" y="170" font-size="12" fill="#64748b">จุดเริ่ม</text>
             </svg>
           </div>
         </article>
@@ -249,33 +323,26 @@
                   <path d="M1,1 L9,5 L1,9 Z" fill="#dc2626"></path>
                 </marker>
               </defs>
-              <!-- จุดกำเนิด O -->
               <circle cx="100" cy="150" r="4" fill="#0f172a"></circle>
-              <text x="82" y="168" font-size="12" fill="#64748b">O</text>
-              <!-- F1: O → A (100,150) → (280,150) -->
+              <text x="82" y="170" font-size="13" fill="#64748b">O</text>
               <line x1="100" y1="150" x2="276" y2="150" stroke="#2563eb" stroke-width="2.5"
                 marker-end="url(#arrowBlue3)"></line>
-              <text x="178" y="170" fill="#2563eb" font-weight="bold" font-size="14">F₁</text>
-              <!-- F2: O → B (100,150) → (190,62) -->
+              <text x="178" y="172" fill="#2563eb" font-weight="bold" font-size="15">F₁</text>
               <line x1="100" y1="150" x2="186" y2="66" stroke="#059669" stroke-width="2.5"
                 marker-end="url(#arrowGreen3)"></line>
-              <text x="112" y="100" fill="#059669" font-weight="bold" font-size="14">F₂</text>
-              <!-- เส้นประ: A → C (280,150) → (370,62) -->
+              <text x="112" y="100" fill="#059669" font-weight="bold" font-size="15">F₂</text>
               <line x1="280" y1="150" x2="370" y2="66" stroke="#059669" stroke-width="1.5" stroke-dasharray="6 4">
               </line>
-              <!-- เส้นประ: B → C (190,62) → (370,62) -->
               <line x1="190" y1="62" x2="366" y2="62" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"></line>
-              <!-- FR: O → C (100,150) → (370,62) -->
               <line x1="100" y1="150" x2="364" y2="66" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed3)">
               </line>
-              <text x="210" y="85" fill="#dc2626" font-weight="bold" font-size="14">F<tspan dy="3" font-size="10">R
+              <text x="210" y="85" fill="#dc2626" font-weight="bold" font-size="15">F<tspan dy="3" font-size="11">R
                 </tspan></text>
             </svg>
           </div>
         </article>
       </div>
 
-      <!-- สูตรคำนวณ -->
       <div class="two-col" style="margin-top:1.5rem;">
         <article class="content-card">
           <h3>สูตรขนาดของแรงลัพธ์</h3>
@@ -328,19 +395,52 @@
           </div>
         </article>
       </div>
-      <div class="calculator">
-        <div>
-          <h3>ทดลองคำนวณแรงลัพธ์</h3>
-          <p>ปรับค่าแรงสองแรงและมุมระหว่างแรง ระบบจะคำนวณขนาดและวาดเวกเตอร์ให้ทันที</p>
-          <div class="control-grid">
-            <label>แรง \(F_1\) (N)<input id="f1" type="range" min="0" max="100" value="50" /></label>
-            <label>แรง \(F_2\) (N)<input id="f2" type="range" min="0" max="100" value="40" /></label>
-            <label>มุม \(\theta\) (องศา)<input id="angle" type="range" min="0" max="180" value="60" /></label>
+
+      <!-- LAB 02: Resultant Force Vector Lab -->
+      <div class="sim-lab" id="labResultant">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <div class="sim-badge-row">
+              <span class="sim-badge">LAB 02</span>
+              <h3>ห้องทดลองรวมเวกเตอร์แรงลัพธ์ (2–4 แรง)</h3>
+            </div>
+            <p class="sim-subtitle">ปรับค่าแรงและมุม หรือคลิกลากปลายหัวลูกศรในกราฟได้โดยตรง สลับดูได้ 3 วิธี</p>
           </div>
-          <div class="result-box" id="resultantOutput"></div>
+          <div class="sim-tabs" id="vecModeTabs" role="group" aria-label="วิธีแสดงเวกเตอร์">
+            <button type="button" class="sim-tab active" data-mode="parallelogram">สี่เหลี่ยมด้านขนาน</button>
+            <button type="button" class="sim-tab" data-mode="tip-to-tail">หัวต่อหาง</button>
+            <button type="button" class="sim-tab" data-mode="components">แยกองค์ประกอบ x-y</button>
+          </div>
         </div>
-        <svg id="vectorCanvas" viewBox="0 0 520 320" class="vector-canvas" role="img"
-          aria-label="กราฟเวกเตอร์แรงลัพธ์"></svg>
+
+        <div class="sim-presets" id="vecPresets">
+          <span class="sim-presets-label">โจทย์ตัวอย่าง:</span>
+          <button type="button" class="sim-preset-btn" data-preset="right345">ตั้งฉาก 3-4-5</button>
+          <button type="button" class="sim-preset-btn" data-preset="same">ทิศเดียวกัน</button>
+          <button type="button" class="sim-preset-btn" data-preset="opposite">หักล้างสมดุล</button>
+          <button type="button" class="sim-preset-btn" data-preset="eq3">3 แรงสมดุล 120°</button>
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-controls">
+            <div class="vec-force-list" id="vecForceList"></div>
+            <div class="sim-transport">
+              <button type="button" class="sim-btn-action" id="vecAddForce">+ เพิ่มแรง (สูงสุด 4 แรง)</button>
+              <button type="button" class="sim-btn-reset" id="vecResetForces">รีเซ็ตค่าเริ่มต้น</button>
+            </div>
+            <div class="sim-metrics" id="resultantMetrics"></div>
+            <div class="sim-eq-box" id="resultantOutput"></div>
+          </div>
+
+          <div class="sim-visual-col">
+            <div class="sim-stage is-draggable" id="vecStage">
+              <svg id="vectorCanvas" viewBox="0 0 560 380" class="vector-canvas" role="img"
+                aria-label="กราฟเวกเตอร์แรงลัพธ์แบบปรับสเกลอัตโนมัติ"></svg>
+              <div class="sim-stage-hint">เคล็ดลับ: กดค้างที่วงกลมตรงปลายลูกศรแล้วลากเพื่อเปลี่ยนขนาดและมุมได้ทันที
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -398,19 +498,123 @@
           </div>
         </article>
       </div>
-      <div class="interactive-panel">
-        <div>
-          <h3>จำลองกฎข้อที่ 2</h3>
-          <p>ดูผลของแรงลัพธ์และมวลต่อความเร่งของวัตถุ</p>
-          <div class="control-grid">
-            <label>แรงลัพธ์ (N)<input id="netForce" type="range" min="0" max="120" value="48" /></label>
-            <label>มวล (kg)<input id="mass" type="range" min="1" max="30" value="8" /></label>
+
+      <!-- LAB 03: Newton's Laws Motion Simulator -->
+      <div class="sim-lab" id="labNewton">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <div class="sim-badge-row">
+              <span class="sim-badge">LAB 03</span>
+              <h3>จำลองการเคลื่อนที่ตามกฎของนิวตันแบบเวลาจริง</h3>
+            </div>
+            <p class="sim-subtitle">สังเกตการเคลื่อนที่จริง จุดสโตรโบสโคปทุก 0.5 วินาที และกราฟ v-t, x-t, a-t
+              หรือเทียบรถ 2 คันพร้อมกัน</p>
           </div>
-          <div class="result-box" id="newtonOutput"></div>
+          <div class="sim-tabs" id="newtonModeTabs" role="group" aria-label="โหมดการจำลองนิวตัน">
+            <button type="button" class="sim-tab active" data-mode="single">รถเดี่ยว (1 คัน)</button>
+            <button type="button" class="sim-tab" data-mode="compare">เทียบรถ 2 คัน (A vs B)</button>
+          </div>
         </div>
-        <div class="motion-track">
-          <div class="motion-cart" id="motionCart"></div>
-          <div class="track-line"></div>
+
+        <div class="sim-presets" id="newtonPresets"></div>
+
+        <div class="sim-body">
+          <div class="sim-controls">
+            <div class="sim-transport">
+              <button type="button" class="sim-btn-play" id="newtonPlayBtn">▶ เริ่มจำลอง</button>
+              <button type="button" class="sim-btn-reset" id="newtonResetBtn">↺ รีเซ็ต (t = 0)</button>
+              <button type="button" class="sim-btn-reset" id="newtonSpeedBtn">ความเร็ว 1×</button>
+            </div>
+
+            <div id="newtonControlsSingle" class="sim-controls">
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="netForce">แรงผลัก/ดึงภายนอก \(F_{\text{applied}}\)</label>
+                  <span class="sim-val" data-val-for="netForce">+48 N</span>
+                </div>
+                <input id="netForce" type="range" min="-100" max="100" step="1" value="48" />
+              </div>
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="mass">มวลของรถ \(m\)</label>
+                  <span class="sim-val" data-val-for="mass">8 kg</span>
+                </div>
+                <input id="mass" type="range" min="1" max="30" step="1" value="8" />
+              </div>
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="newtonV0">ความเร็วต้น \(v_0\)</label>
+                  <span class="sim-val" data-val-for="newtonV0">0.0 m/s</span>
+                </div>
+                <input id="newtonV0" type="range" min="-15" max="15" step="0.5" value="0" />
+              </div>
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="newtonMu">สัมประสิทธิ์แรงเสียดทาน \(\mu_k\) (0 = พื้นลื่น)</label>
+                  <span class="sim-val" data-val-for="newtonMu">0.00</span>
+                </div>
+                <input id="newtonMu" type="range" min="0" max="0.50" step="0.02" value="0" />
+              </div>
+            </div>
+
+            <div id="newtonControlsCompare" class="sim-controls" hidden>
+              <div class="sim-compare-grid">
+                <div class="sim-compare-card" style="border-left: 4px solid #2563eb;">
+                  <h4 style="color:#1d4ed8;">รถ A (สีน้ำเงิน)</h4>
+                  <label class="vec-mini-field">
+                    <span>แรง \(F_A\) <strong data-val-for="newtonFa">40 N</strong></span>
+                    <input id="newtonFa" type="range" min="0" max="100" step="2" value="40" />
+                  </label>
+                  <label class="vec-mini-field">
+                    <span>มวล \(m_A\) <strong data-val-for="newtonMa">5 kg</strong></span>
+                    <input id="newtonMa" type="range" min="1" max="25" step="1" value="5" />
+                  </label>
+                </div>
+                <div class="sim-compare-card" style="border-left: 4px solid #059669;">
+                  <h4 style="color:#047857;">รถ B (สีเขียว)</h4>
+                  <label class="vec-mini-field">
+                    <span>แรง \(F_B\) <strong data-val-for="newtonFb">40 N</strong></span>
+                    <input id="newtonFb" type="range" min="0" max="100" step="2" value="40" />
+                  </label>
+                  <label class="vec-mini-field">
+                    <span>มวล \(m_B\) <strong data-val-for="newtonMb">10 kg</strong></span>
+                    <input id="newtonMb" type="range" min="1" max="25" step="1" value="10" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-toggles">
+              <label class="sim-toggle-pill">
+                <input type="checkbox" id="newtonShowVectors" checked />
+                เวกเตอร์แรง/ความเร็ว
+              </label>
+              <label class="sim-toggle-pill">
+                <input type="checkbox" id="newtonShowStrobe" checked />
+                จุดสโตรโบสโคปทุก 0.5 s
+              </label>
+            </div>
+
+            <div class="sim-metrics" id="newtonMetrics"></div>
+            <div class="sim-eq-box" id="newtonOutput"></div>
+          </div>
+
+          <div class="sim-visual-col">
+            <div class="sim-stage">
+              <canvas id="newtonCanvas" class="sim-canvas" width="600" height="250"></canvas>
+            </div>
+            <div class="sim-chart-wrap">
+              <div class="sim-chart-bar">
+                <span>กราฟการเคลื่อนที่สัมพันธ์กับเวลา</span>
+                <select id="newtonGraphSelect" aria-label="เลือกชนิดกราฟ">
+                  <option value="vt">กราฟความเร็ว-เวลา (v-t)</option>
+                  <option value="xt">กราฟตำแหน่ง-เวลา (x-t)</option>
+                  <option value="at">กราฟความเร่ง-เวลา (a-t)</option>
+                </select>
+              </div>
+              <canvas id="newtonChartCanvas" class="sim-chart-canvas" width="600" height="175"></canvas>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -465,21 +669,106 @@
           </ul>
         </article>
       </div>
-      <div class="calculator">
-        <div>
-          <h3>ทดลองแรงเสียดทาน</h3>
-          <p>ปรับแรงดึงแล้วดูว่าวัตถุหยุดนิ่ง กำลังจะเริ่มเคลื่อนที่ หรือเคลื่อนที่แล้ว</p>
-          <div class="control-grid">
-            <label>มวล (kg)<input id="frMass" type="range" min="1" max="20" value="5" /></label>
-            <label>\(\mu_s\)<input id="muS" type="range" min="0.05" max="1.00" step="0.01" value="0.60" /></label>
-            <label>\(\mu_k\)<input id="muK" type="range" min="0.03" max="0.90" step="0.01" value="0.40" /></label>
-            <label>แรงดึง (N)<input id="pullForce" type="range" min="0" max="160" value="20" /></label>
+
+      <!-- LAB 04: Static & Kinetic Friction Lab -->
+      <div class="sim-lab" id="labFriction">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <div class="sim-badge-row">
+              <span class="sim-badge">LAB 04</span>
+              <h3>ห้องทดลองแรงเสียดทานสถิตและแรงเสียดทานจลน์</h3>
+              <span class="sim-status-pill status-rest" id="frictionStatusPill">หยุดนิ่ง (สถิต)</span>
+            </div>
+            <p class="sim-subtitle">ทดสอบจุดหลุดไถล (f<sub>s,max</sub> → f<sub>k</sub>) แรงดึงทำมุมบนพื้นราบ
+              และมุมวิกฤตบนพื้นเอียง</p>
           </div>
-          <div class="result-box" id="frictionOutput"></div>
+          <div class="sim-tabs" id="frModeTabs" role="group" aria-label="รูปแบบพื้นผิวแรงเสียดทาน">
+            <button type="button" class="sim-tab active" data-mode="flat">พื้นราบ + ดึงทำมุม</button>
+            <button type="button" class="sim-tab" data-mode="incline">พื้นเอียง</button>
+          </div>
         </div>
-        <div class="friction-scene">
-          <div class="surface"></div>
-          <div class="crate" id="frictionCrate">m</div>
+
+        <div class="sim-presets" id="frPresets">
+          <span class="sim-presets-label">วัสดุ & โจทย์:</span>
+          <button type="button" class="sim-preset-btn" data-preset="ice">น้ำแข็ง-น้ำแข็ง (0.10/0.03)</button>
+          <button type="button" class="sim-preset-btn" data-preset="wood">ไม้-ไม้ (0.50/0.30)</button>
+          <button type="button" class="sim-preset-btn" data-preset="steel">เหล็ก-เหล็ก (0.74/0.57)</button>
+          <button type="button" class="sim-preset-btn" data-preset="rubber">ยาง-คอนกรีต (0.95/0.75)</button>
+          <button type="button" class="sim-preset-btn" data-preset="ex33">ตย. 3.3 (m=2, F=4)</button>
+          <button type="button" class="sim-preset-btn" data-preset="ex34">ตย. 3.4 (พื้นเอียง 30°)</button>
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-controls">
+            <div class="sim-transport">
+              <button type="button" class="sim-btn-play" id="frPlayBtn">▶ เริ่มจำลอง</button>
+              <button type="button" class="sim-btn-reset" id="frResetBtn">↺ หยุดและรีเซ็ต</button>
+              <button type="button" class="sim-btn-action" id="frAutoRampBtn">ทดลองค่อยๆ เพิ่มแรงดึง</button>
+            </div>
+
+            <div class="sim-slider-block">
+              <div class="sim-slider-row">
+                <label for="frMass">มวลกล่อง \(m\)</label>
+                <span class="sim-val" data-val-for="frMass">5 kg</span>
+              </div>
+              <input id="frMass" type="range" min="1" max="20" step="0.5" value="5" />
+            </div>
+
+            <div class="sim-slider-block">
+              <div class="sim-slider-row">
+                <label for="muS">สัมประสิทธิ์เสียดทานสถิต \(\mu_s\)</label>
+                <span class="sim-val" data-val-for="muS">0.60</span>
+              </div>
+              <input id="muS" type="range" min="0.05" max="1.00" step="0.01" value="0.60" />
+            </div>
+
+            <div class="sim-slider-block">
+              <div class="sim-slider-row">
+                <label for="muK">สัมประสิทธิ์เสียดทานจลน์ \(\mu_k \le \mu_s\)</label>
+                <span class="sim-val" data-val-for="muK">0.40</span>
+              </div>
+              <input id="muK" type="range" min="0.03" max="0.90" step="0.01" value="0.40" />
+            </div>
+
+            <div class="sim-slider-block">
+              <div class="sim-slider-row">
+                <label for="pullForce" id="pullForceLabel">แรงดึง \(F\)</label>
+                <span class="sim-val" data-val-for="pullForce">20 N</span>
+              </div>
+              <input id="pullForce" type="range" min="0" max="160" step="0.5" value="20" />
+            </div>
+
+            <div class="sim-slider-block" id="frPullAngleRow">
+              <div class="sim-slider-row">
+                <label for="frPullAngle">มุมดึง/กดเทียบแนวระดับ \(\phi\) (+ดึงขึ้น / −กดลง)</label>
+                <span class="sim-val" data-val-for="frPullAngle">0°</span>
+              </div>
+              <input id="frPullAngle" type="range" min="-30" max="60" step="1" value="0" />
+            </div>
+
+            <div class="sim-slider-block" id="frSlopeAngleRow" hidden>
+              <div class="sim-slider-row">
+                <label for="frSlopeAngle">มุมพื้นเอียง \(\theta\)</label>
+                <span class="sim-val" data-val-for="frSlopeAngle">20°</span>
+              </div>
+              <input id="frSlopeAngle" type="range" min="0" max="60" step="1" value="20" />
+            </div>
+
+            <div class="sim-metrics" id="frictionMetrics"></div>
+            <div class="sim-eq-box" id="frictionOutput"></div>
+          </div>
+
+          <div class="sim-visual-col">
+            <div class="sim-stage">
+              <canvas id="frictionCanvas" class="sim-canvas" width="600" height="270"></canvas>
+            </div>
+            <div class="sim-chart-wrap">
+              <div class="sim-chart-bar">
+                <span>กราฟแรงเสียดทาน f กับแรงขับ (จุดสว่างคือสถานะปัจจุบัน)</span>
+              </div>
+              <canvas id="frictionGraphCanvas" class="sim-chart-canvas" width="600" height="190"></canvas>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -526,29 +815,148 @@
             ใกล้ผิวโลกและไม่คิดแรงต้านอากาศ วัตถุที่ตกอย่างอิสระมีความเร่งเกือบคงตัวเท่ากับ \(g\)
             กราฟ \(a\) ต่อ \(t\) จึงเป็นเส้นตรงแนวนอน หากกำหนดทิศขึ้นเป็นบวก ความเร่งจะมีค่า \(-9.8\,\text{m/s}^2\)
           </p>
-          <svg class="graph" viewBox="0 0 420 260" role="img" aria-label="กราฟความเร่งกับเวลา">
-            <line x1="58" y1="210" x2="370" y2="210" stroke="#0f172a" stroke-width="2"></line>
-            <line x1="58" y1="30" x2="58" y2="210" stroke="#0f172a" stroke-width="2"></line>
-            <line x1="70" y1="82" x2="360" y2="82" stroke="#2563eb" stroke-width="5"></line>
-            <text x="350" y="234">t</text>
-            <text x="24" y="44">a</text>
-            <text x="78" y="70">a = g คงตัว</text>
+          <svg class="graph" viewBox="0 0 420 260" role="img" aria-label="กราฟความเร่งกับเวลาของการตกอิสระ">
+            <defs>
+              <marker id="axisArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M1,1 L7,4 L1,7 Z" fill="#0f172a"></path>
+              </marker>
+            </defs>
+            <!-- เส้นตาราง -->
+            <line x1="68" y1="45" x2="375" y2="45" stroke="#e2ecf8" stroke-dasharray="4 4"></line>
+            <line x1="68" y1="130" x2="375" y2="130" stroke="#e2ecf8" stroke-dasharray="4 4"></line>
+            <line x1="68" y1="185" x2="375" y2="185" stroke="#dbeafe" stroke-dasharray="4 4"></line>
+            <!-- แกน a (แนวตั้ง, มีค่าบวกและลบ) -->
+            <line x1="68" y1="230" x2="68" y2="24" stroke="#0f172a" stroke-width="2" marker-end="url(#axisArrow)">
+            </line>
+            <!-- แกน t (แนวนอนที่ a = 0) -->
+            <line x1="56" y1="86" x2="386" y2="86" stroke="#0f172a" stroke-width="2" marker-end="url(#axisArrow)">
+            </line>
+            <!-- กราฟ a = -9.8 m/s² -->
+            <line x1="68" y1="185" x2="358" y2="185" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"></line>
+            <circle cx="68" cy="185" r="4.5" fill="#2563eb"></circle>
+            <!-- ป้ายแกนและค่า -->
+            <text x="16" y="34" fill="#0f172a" font-size="14" font-weight="700">a (m/s²)</text>
+            <text x="50" y="91" text-anchor="end" fill="#64748b" font-size="13" font-weight="700">0</text>
+            <text x="58" y="190" text-anchor="end" fill="#1d4ed8" font-size="13" font-weight="800">-9.8</text>
+            <text x="382" y="106" fill="#0f172a" font-size="14" font-weight="700">t (s)</text>
+            <rect x="112" y="148" width="222" height="28" rx="7" fill="#eff6ff" stroke="#bfdbfe"></rect>
+            <text x="223" y="167" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="800">a = −g = −9.8
+              m/s² (คงตัว, ทิศลง)</text>
           </svg>
         </article>
       </div>
-      <div class="interactive-panel">
-        <div>
-          <h3>สำรวจแรงโน้มถ่วง</h3>
-          <p>เพิ่มระยะเป็น 2 เท่า แรงจะเหลือ 1 ใน 4 ลองปรับค่าแล้วสังเกตความสัมพันธ์</p>
-          <div class="control-grid">
-            <label>\(m_1\) (kg)<input id="gM1" type="range" min="1" max="100" value="50" /></label>
-            <label>\(m_2\) (kg)<input id="gM2" type="range" min="1" max="100" value="30" /></label>
-            <label>\(r\) (m)<input id="gR" type="range" min="1" max="50" value="10" /></label>
+
+      <!-- LAB 05: Universal Gravitation & Field Lab -->
+      <div class="sim-lab" id="labGravity">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <div class="sim-badge-row">
+              <span class="sim-badge">LAB 05</span>
+              <h3>สำรวจกฎความโน้มถ่วงสากลและสนามโน้มถ่วง</h3>
+            </div>
+            <p class="sim-subtitle">ทดสอบกฎกำลังสองผกผัน (1/r²) ลากระยะมวลในภาพได้โดยตรง หรือสำรวจค่า g
+              และน้ำหนักบนดาวต่าง ๆ</p>
           </div>
-          <div class="result-box" id="gravityOutput"></div>
+          <div class="sim-tabs" id="gravModeTabs" role="group" aria-label="โหมดแรงโน้มถ่วง">
+            <button type="button" class="sim-tab active" data-mode="two-body">แรงระหว่างมวล 2 ก้อน</button>
+            <button type="button" class="sim-tab" data-mode="field">สนาม g บนดาว & ความสูง</button>
+          </div>
         </div>
-        <svg id="gravityCanvas" class="gravity-canvas" viewBox="0 0 520 260" role="img"
-          aria-label="ภาพแรงดึงดูดระหว่างมวล"></svg>
+
+        <div class="sim-presets" id="gravPresets">
+          <span class="sim-presets-label">สเกล & คู่วัตถุ:</span>
+          <div class="sim-tabs" id="gravScaleTabs" role="group" aria-label="สเกลการทดลอง" style="padding:2px;">
+            <button type="button" class="sim-tab active" data-scale="lab"
+              style="padding:4px 10px;font-size:0.82rem;">ห้องทดลอง (kg, m)</button>
+            <button type="button" class="sim-tab" data-scale="astro"
+              style="padding:4px 10px;font-size:0.82rem;">ดาราศาสตร์</button>
+          </div>
+          <button type="button" class="sim-preset-btn" data-preset="earth-moon">โลก–ดวงจันทร์</button>
+          <button type="button" class="sim-preset-btn" data-preset="sun-earth">ดวงอาทิตย์–โลก</button>
+          <button type="button" class="sim-preset-btn" data-preset="earth-iss">โลก–สถานีอวกาศ ISS</button>
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-controls">
+            <div id="gravControlsTwoBody" class="sim-controls">
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="gM1" id="gM1Label">มวล \(m_1\)</label>
+                  <span class="sim-val" data-val-for="gM1">500 kg</span>
+                </div>
+                <input id="gM1" type="range" min="10" max="1000" step="10" value="500" />
+              </div>
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="gM2" id="gM2Label">มวล \(m_2\)</label>
+                  <span class="sim-val" data-val-for="gM2">300 kg</span>
+                </div>
+                <input id="gM2" type="range" min="10" max="1000" step="10" value="300" />
+              </div>
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="gR" id="gRLabel">ระยะห่างศูนย์กลางมวล \(r\)</label>
+                  <span class="sim-val" data-val-for="gR">5.0 m</span>
+                </div>
+                <input id="gR" type="range" min="2" max="20" step="0.5" value="5" />
+              </div>
+              <div class="sim-transport">
+                <button type="button" class="sim-btn-action" id="gravSetRefBtn">ตั้งเป็นค่าอ้างอิง F₀
+                  (เทียบอัตราส่วน)</button>
+              </div>
+            </div>
+
+            <div id="gravControlsField" class="sim-controls" hidden>
+              <label class="select-label">
+                เลือกดาวเคราะห์ / ดวงจันทร์
+                <select id="gravPlanetSelect">
+                  <option value="earth">โลก (Earth) — g₀ ≈ 9.81 m/s²</option>
+                  <option value="moon">ดวงจันทร์ (Moon) — g₀ ≈ 1.62 m/s²</option>
+                  <option value="mars">ดาวอังคาร (Mars) — g₀ ≈ 3.73 m/s²</option>
+                  <option value="jupiter">ดาวพฤหัสบดี (Jupiter) — g₀ ≈ 25.9 m/s²</option>
+                </select>
+              </label>
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="gravObjMass">มวลวัตถุ \(m\)</label>
+                  <span class="sim-val" data-val-for="gravObjMass">60 kg</span>
+                </div>
+                <input id="gravObjMass" type="range" min="1" max="100" step="1" value="60" />
+              </div>
+              <div class="sim-slider-block">
+                <div class="sim-slider-row">
+                  <label for="gravAltR">ความสูงเหนือผิวดาว \(h / R\)</label>
+                  <span class="sim-val" data-val-for="gravAltR">0.00 R (ผิวดาว)</span>
+                </div>
+                <input id="gravAltR" type="range" min="0" max="3.0" step="0.05" value="0" />
+              </div>
+              <div class="sim-presets" id="gravAltPresets" style="margin-top:0;">
+                <button type="button" class="sim-preset-btn" data-hr="0">ผิวดาว h=0</button>
+                <button type="button" class="sim-preset-btn" data-hr="0.06">ISS h=0.06R</button>
+                <button type="button" class="sim-preset-btn" data-hr="1">h = 1R (g₀/4)</button>
+                <button type="button" class="sim-preset-btn" data-hr="2">h = 2R (g₀/9)</button>
+              </div>
+            </div>
+
+            <div class="sim-metrics" id="gravityMetrics"></div>
+            <div class="sim-eq-box" id="gravityOutput"></div>
+          </div>
+
+          <div class="sim-visual-col">
+            <div class="sim-stage is-draggable" id="gravStage">
+              <svg id="gravityCanvas" class="gravity-canvas" viewBox="0 0 560 300" role="img"
+                aria-label="ภาพแรงดึงดูดระหว่างมวลและสนามโน้มถ่วง"></svg>
+              <div class="sim-stage-hint" id="gravStageHint">ลากก้อนมวลซ้ายหรือขวาเพื่อเปลี่ยนระยะห่าง r ได้ทันที
+                (สังเกตลูกศร F₁₂ = F₂₁ เท่ากันเสมอ)</div>
+            </div>
+            <div class="sim-chart-wrap">
+              <div class="sim-chart-bar">
+                <span id="gravCurveTitle">กราฟความสัมพันธ์กฎกำลังสองผกผัน F(r) ∝ 1/r²</span>
+              </div>
+              <canvas id="gravityCurveCanvas" class="sim-chart-canvas" width="600" height="175"></canvas>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -594,6 +1002,50 @@
           <dt>\(a_x,a_y\)</dt>
           <dd>ความเร่งในแนวแกน \(x\) และ \(y\)</dd>
         </dl>
+      </div>
+
+      <!-- LAB 06: Newton's Laws Applications Lab -->
+      <div class="sim-lab" id="labApplications">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <div class="sim-badge-row">
+              <span class="sim-badge">LAB 06</span>
+              <h3>ห้องทดลองประยุกต์ใช้กฎการเคลื่อนที่ (ระบบหลายวัตถุ &amp; ลิฟต์)</h3>
+            </div>
+            <p class="sim-subtitle">จำลองโจทย์มาตรฐานในบทเรียนพร้อม FBD และสมการแก้ระบบทีละขั้นแบบเวลาจริง</p>
+          </div>
+          <div class="sim-tabs" id="appModeTabs" role="group" aria-label="เลือกระบบการประยุกต์">
+            <button type="button" class="sim-tab active" data-mode="pulley">รอก &amp; พื้นเอียง</button>
+            <button type="button" class="sim-tab" data-mode="elevator">ลิฟต์ &amp; น้ำหนักปรากฏ</button>
+            <button type="button" class="sim-tab" data-mode="twoblock">มวล 2 ก้อนดันติดกัน</button>
+          </div>
+        </div>
+
+        <div class="sim-presets" id="appPresets"></div>
+
+        <div class="sim-body">
+          <div class="sim-controls">
+            <div class="sim-transport">
+              <button type="button" class="sim-btn-play" id="appPlayBtn">▶ ปล่อยระบบเคลื่อนที่</button>
+              <button type="button" class="sim-btn-reset" id="appResetBtn">↺ รีเซ็ตตำแหน่ง</button>
+            </div>
+            <div class="sim-toggles">
+              <label class="sim-toggle-pill">
+                <input type="checkbox" id="appShowFbd" checked />
+                แสดงเวกเตอร์แรง (FBD)
+              </label>
+            </div>
+            <div id="appControls" class="sim-controls"></div>
+            <div class="sim-metrics" id="appMetrics"></div>
+          </div>
+
+          <div class="sim-visual-col">
+            <div class="sim-stage">
+              <canvas id="appCanvas" class="sim-canvas" width="600" height="320"></canvas>
+            </div>
+            <div class="sim-eq-box" id="appEquations"></div>
+          </div>
+        </div>
       </div>
     </section>
 
