@@ -1282,12 +1282,23 @@
       </div>
     </div>
 
+    <div class="quiz-set-tabs" role="tablist" aria-label="เลือกชุดแบบทดสอบ">
+      <button class="quiz-set-tab active" id="quizSetTab1" role="tab" onclick="switchQuizSet(0)">
+        <span class="qs-title">📘 ชุดที่ 1</span>
+        <span class="qs-sub">10 ข้อ</span>
+      </button>
+      <button class="quiz-set-tab" id="quizSetTab2" role="tab" onclick="switchQuizSet(1)">
+        <span class="qs-title">📗 ชุดที่ 2</span>
+        <span class="qs-sub">10 ข้อ</span>
+      </button>
+    </div>
+
     <div class="quiz-container" id="quizContainer">
       <div class="quiz-progress">
         <div class="quiz-progress-bar" id="quizProgressBar"></div>
       </div>
       <div class="quiz-info">
-        <span id="quizCounter">ข้อที่ 1 / 10</span>
+        <span id="quizCounter">ชุดที่ 1 • ข้อที่ 1 / 10</span>
         <span id="quizScore">คะแนน: 0</span>
       </div>
       <div id="quizQuestion" class="quiz-question"></div>
