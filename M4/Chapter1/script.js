@@ -312,38 +312,38 @@ targets.forEach(t => {
 const quizData = [
   {
     q: 'หน่วยฐานของมวลในระบบ SI คืออะไร?',
-    opts: ['กรัม (g)', 'กิโลกรัม (kg)', 'ปอนด์ (lb)', 'มิลลิกรัม (mg)'],
-    ans: 1, exp: 'กิโลกรัม (kg) คือหน่วยฐาน SI ของมวล ไม่ใช่กรัม แม้ว่ากรัมจะเป็นคำนำหน้าของ kg'
+    opts: ['กิโลกรัม (kg)', 'กรัม (g)', 'ปอนด์ (lb)', 'มิลลิกรัม (mg)'],
+    ans: 0, exp: 'กิโลกรัม (kg) คือหน่วยฐาน SI ของมวล ไม่ใช่กรัม แม้ว่ากรัมจะเป็นคำนำหน้าของ kg'
   },
   {
     q: 'คำนำหน้าหน่วย "mega" (M) แทนกำลังของ 10 เท่าใด?',
-    opts: ['10³', '10⁶', '10⁹', '10¹²'],
-    ans: 1, exp: 'Mega = 10⁶ = 1,000,000 เช่น 1 MHz = 10⁶ Hz'
+    opts: ['10³', '10⁹', '10¹²', '10⁶'],
+    ans: 3, exp: 'Mega = 10⁶ = 1,000,000 เช่น 1 MHz = 10⁶ Hz'
   },
   {
     q: 'ตัวเลข 0.00450 มีเลขนัยสำคัญกี่ตัว?',
-    opts: ['2', '3', '5', '6'],
-    ans: 1, exp: 'เลข 0.00450: ศูนย์นำหน้า 3 ตัวไม่มีนัยสำคัญ เหลือ 4, 5, 0 → 3 ตัว (ศูนย์หลัง 5 มีนัยสำคัญเพราะอยู่หลังทศนิยม)'
+    opts: ['1', '2', '3', '5'],
+    ans: 2, exp: 'เลข 0.00450: ศูนย์นำหน้า 3 ตัวไม่มีนัยสำคัญ เหลือ 4, 5, 0 → 3 ตัว (ศูนย์หลัง 5 มีนัยสำคัญเพราะอยู่หลังทศนิยม)'
   },
   {
     q: '3.00 × 10⁸ มีเลขนัยสำคัญกี่ตัว?',
-    opts: ['1', '2', '3', '4'],
-    ans: 2, exp: '3.00 × 10⁸ มีตัวเลข 3, 0, 0 ทั้งสามตัวมีนัยสำคัญ (ศูนย์ท้ายหลังจุดทศนิยม = มีนัยสำคัญ)'
+    opts: ['2', '3', '4', '8'],
+    ans: 1, exp: '3.00 × 10⁸ มีตัวเลข 3, 0, 0 ทั้งสามตัวมีนัยสำคัญ (ศูนย์ท้ายหลังจุดทศนิยม = มีนัยสำคัญ)'
   },
   {
     q: 'ค่าความยาวที่วัดได้คือ 12.34 ± 0.05 cm หมายความว่าอย่างไร?',
-    opts: ['ค่าผิดพลาด 0.05 cm เสมอ', 'ค่าจริงอยู่ระหว่าง 12.29 ถึง 12.39 cm', 'วัดผิดพลาด', 'ใช้เวอร์เนียร์คาลิปเปอร์วัด'],
-    ans: 1, exp: 'ค่า 12.34 ± 0.05 cm หมายถึง ค่าจริงน่าจะอยู่ระหว่าง 12.34-0.05 = 12.29 และ 12.34+0.05 = 12.39 cm'
+    opts: ['ค่าผิดพลาด 0.05 cm เสมอ', 'วัดผิดพลาด', 'ใช้เวอร์เนียร์คาลิปเปอร์วัด', 'ค่าจริงอยู่ระหว่าง 12.29 ถึง 12.39 cm'],
+    ans: 3, exp: 'ค่า 12.34 ± 0.05 cm หมายถึง ค่าจริงน่าจะอยู่ระหว่าง 12.34-0.05 = 12.29 และ 12.34+0.05 = 12.39 cm'
   },
   {
     q: 'ความคลาดเคลื่อนเชิงระบบ (Systematic Error) แก้ไขได้ด้วยวิธีใด?',
-    opts: ['วัดซ้ำหลายครั้ง', 'สอบเทียบเครื่องมือ (Calibration)', 'หาค่าเฉลี่ย', 'ใช้เครื่องมือใหม่'],
-    ans: 1, exp: 'Systematic Error เกิดจากเครื่องมือหรือวิธีการที่มีข้อผิดพลาดเชิงระบบ แก้ได้ด้วยการสอบเทียบ (Calibration)'
+    opts: ['สอบเทียบเครื่องมือ (Calibration)', 'วัดซ้ำหลายครั้ง', 'หาค่าเฉลี่ย', 'ใช้เครื่องมือใหม่'],
+    ans: 0, exp: 'Systematic Error เกิดจากเครื่องมือหรือวิธีการที่มีข้อผิดพลาดเชิงระบบ แก้ได้ด้วยการสอบเทียบ (Calibration)'
   },
   {
     q: 'คำนวณ: 2.45 × 3.2 = ? (ตอบเป็นเลขนัยสำคัญที่เหมาะสม)',
-    opts: ['7.84', '7.8', '7.840', '8.0'],
-    ans: 1, exp: '2.45 (3 นัยสำคัญ) × 3.2 (2 นัยสำคัญ) → ผลลัพธ์ใช้ 2 นัยสำคัญ = 7.84 → ปัดเป็น 7.8'
+    opts: ['7.84', '7.840', '7.8', '8.0'],
+    ans: 2, exp: '2.45 (3 นัยสำคัญ) × 3.2 (2 นัยสำคัญ) → ผลลัพธ์ใช้ 2 นัยสำคัญ = 7.84 → ปัดเป็น 7.8'
   },
   {
     q: 'ถ้าผลการวัดมีความเที่ยงสูงแต่ความแม่นต่ำ แสดงว่า...',
@@ -357,24 +357,97 @@ const quizData = [
   },
   {
     q: '450,000 เขียนในรูปสัญกรณ์วิทยาศาสตร์ได้ว่าอย่างไร?',
-    opts: ['45 × 10⁴', '4.5 × 10⁵', '0.45 × 10⁶', '4.50 × 10⁴'],
-    ans: 1, exp: '450,000 = 4.5 × 10⁵ โดยที่ a = 4.5 (1 ≤ a < 10) และ n = 5'
+    opts: ['4.5 × 10⁵', '45 × 10⁴', '0.45 × 10⁶', '4.50 × 10⁴'],
+    ans: 0, exp: '450,000 = 4.5 × 10⁵ โดยที่ a = 4.5 (1 ≤ a < 10) และ n = 5'
   },
   {
     q: 'คำนวณ: 18.25 + 1.3 = ? (บันทึกด้วยเลขนัยสำคัญที่เหมาะสม)',
-    opts: ['19.55', '19.6', '19.550', '20'],
-    ans: 1, exp: '18.25 มีทศนิยม 2 ตำแหน่ง, 1.3 มีทศนิยม 1 ตำแหน่ง → ผลลัพธ์มีทศนิยม 1 ตำแหน่ง = 19.55 → 19.6'
+    opts: ['19.55', '19.550', '19.6', '20'],
+    ans: 2, exp: '18.25 มีทศนิยม 2 ตำแหน่ง, 1.3 มีทศนิยม 1 ตำแหน่ง → ผลลัพธ์มีทศนิยม 1 ตำแหน่ง = 19.55 → 19.6'
   }
 ];
 
-let currentQ = 0, score = 0, answered = false;
+// ===== QUIZ SET 2 =====
+const quizData2 = [
+  {
+    q: 'หน่วยฐานของอุณหภูมิในระบบ SI คืออะไร?',
+    opts: ['องศาเซลเซียส (°C)', 'องศาฟาเรนไฮต์ (°F)', 'เคลวิน (K)', 'แรงคิน (R)'],
+    ans: 2, exp: 'เคลวิน (K) คือหน่วยฐาน SI ของอุณหภูมิ ส่วนองศาเซลเซียสเป็นหน่วยอนุพัทธ์ (T(K) = T(°C) + 273.15)'
+  },
+  {
+    q: '1 นาโนเมตร (nm) เท่ากับกี่เมตร?',
+    opts: ['10⁻⁶ m', '10⁻⁹ m', '10⁻¹² m', '10⁻³ m'],
+    ans: 1, exp: 'nano (n) = 10⁻⁹ ดังนั้น 1 nm = 10⁻⁹ m'
+  },
+  {
+    q: '2.5 km มีค่าเท่ากับกี่เซนติเมตร?',
+    opts: ['2.5 × 10³ cm', '2.5 × 10⁴ cm', '2.5 × 10⁶ cm', '2.5 × 10⁵ cm'],
+    ans: 3, exp: '1 km = 10³ m และ 1 m = 10² cm → 2.5 km = 2.5 × 10³ × 10² cm = 2.5 × 10⁵ cm'
+  },
+  {
+    q: 'ตัวเลข 1002.0 มีเลขนัยสำคัญกี่ตัว?',
+    opts: ['5', '4', '3', '2'],
+    ans: 0, exp: 'ศูนย์ระหว่างเลข 1 กับ 2 มีนัยสำคัญ และศูนย์ท้ายหลังจุดทศนิยมก็มีนัยสำคัญ → 1, 0, 0, 2, 0 = 5 ตัว'
+  },
+  {
+    q: '0.000067 เขียนในรูปสัญกรณ์วิทยาศาสตร์ได้ว่าอย่างไร?',
+    opts: ['6.7 × 10⁻⁶', '67 × 10⁻⁶', '0.67 × 10⁻⁴', '6.7 × 10⁻⁵'],
+    ans: 3, exp: 'เลื่อนจุดทศนิยมไปทางขวา 5 ตำแหน่ง ได้ 6.7 → 6.7 × 10⁻⁵ (a ต้องอยู่ในช่วง 1 ≤ a < 10)'
+  },
+  {
+    q: 'วัดความยาวด้วยเวอร์เนียร์คาลิปเปอร์ (ความละเอียด 0.1 mm) อ่านได้ 23.4 mm ควรรายงานผลอย่างไร?',
+    opts: ['23.4 ± 0.5 mm', '23.40 ± 0.05 mm', '23 ± 0.05 mm', '23.400 ± 0.005 mm'],
+    ans: 1, exp: 'ความไม่แน่นอนของเวอร์เนียร์ = ½ × 0.1 mm = 0.05 mm และต้องเขียนทศนิยมของค่าวัดให้ตรงกับความไม่แน่นอน → 23.40 ± 0.05 mm'
+  },
+  {
+    q: 'ความคลาดเคลื่อนแบบสุ่ม (Random Error) ลดลงได้ด้วยวิธีใด?',
+    opts: ['สอบเทียบเครื่องมือ', 'ปรับศูนย์ของเครื่องมือ', 'วัดซ้ำหลายครั้งแล้วหาค่าเฉลี่ย', 'เปลี่ยนหน่วยของการวัด'],
+    ans: 2, exp: 'Random Error เกิดแบบไม่แน่นอน ทั้งมากและน้อยกว่าค่าจริง การวัดซ้ำหลายครั้งแล้วหาค่าเฉลี่ยจะช่วยหักล้างกันและลดความคลาดเคลื่อนลง'
+  },
+  {
+    q: 'คำนวณ: 8.42 ÷ 2.1 = ? (ตอบเป็นเลขนัยสำคัญที่เหมาะสม)',
+    opts: ['4', '4.01', '4.0095', '4.0'],
+    ans: 3, exp: '8.42 (3 นัยสำคัญ) ÷ 2.1 (2 นัยสำคัญ) → ผลลัพธ์ใช้ 2 นัยสำคัญ = 4.0095... → 4.0'
+  },
+  {
+    q: 'คำนวณ: 25.624 − 3.1 = ? (บันทึกด้วยเลขนัยสำคัญที่เหมาะสม)',
+    opts: ['22.5', '22.52', '22.524', '23'],
+    ans: 0, exp: '3.1 มีทศนิยม 1 ตำแหน่ง (น้อยที่สุด) → ผลลัพธ์มีทศนิยม 1 ตำแหน่ง: 22.524 → 22.5'
+  },
+  {
+    q: '"ความแม่น (Accuracy)" ของการวัดหมายถึงข้อใด?',
+    opts: [
+      'ผลการวัดซ้ำหลายครั้งได้ค่าใกล้เคียงกัน',
+      'ค่าที่วัดได้ใกล้เคียงกับค่าจริง',
+      'ผลการวัดมีจำนวนเลขนัยสำคัญมาก',
+      'เครื่องมือวัดมีความละเอียดสูง'
+    ],
+    ans: 1, exp: 'ความแม่น = ความใกล้เคียงของค่าที่วัดได้กับค่าจริง ส่วน "ผลวัดซ้ำใกล้เคียงกัน" คือความเที่ยง (Precision)'
+  }
+];
+
+const quizSets = [
+  { name: 'ชุดที่ 1', data: quizData },
+  { name: 'ชุดที่ 2', data: quizData2 }
+];
+
+let currentSet = 0, currentQ = 0, score = 0, answered = false;
+
+function getQuiz() { return quizSets[currentSet].data; }
+
+function switchQuizSet(idx) {
+  currentSet = idx;
+  document.querySelectorAll('.quiz-set-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  restartQuiz();
+}
 
 function loadQuestion() {
+  const quizData = getQuiz();
   if (currentQ >= quizData.length) { showQuizResult(); return; }
   const q = quizData[currentQ];
   const pct = (currentQ / quizData.length) * 100;
   document.getElementById('quizProgressBar').style.width = pct + '%';
-  document.getElementById('quizCounter').textContent = `ข้อที่ ${currentQ + 1} / ${quizData.length}`;
+  document.getElementById('quizCounter').textContent = `${quizSets[currentSet].name} • ข้อที่ ${currentQ + 1} / ${quizData.length}`;
   document.getElementById('quizQuestion').textContent = q.q;
   document.getElementById('quizFeedback').className = 'quiz-feedback hidden';
   document.getElementById('quizNext').classList.add('hidden');
@@ -394,7 +467,7 @@ function loadQuestion() {
 function selectAnswer(idx) {
   if (answered) return;
   answered = true;
-  const q = quizData[currentQ];
+  const q = getQuiz()[currentQ];
   const opts = document.querySelectorAll('.quiz-option');
   opts.forEach(o => o.disabled = true);
   opts[idx].classList.add(idx === q.ans ? 'correct' : 'wrong');
@@ -418,6 +491,8 @@ function nextQuestion() {
 }
 
 function showQuizResult() {
+  const quizData = getQuiz();
+  const otherSet = (currentSet + 1) % quizSets.length;
   document.getElementById('quizContainer').classList.add('hidden');
   const res = document.getElementById('quizResult');
   res.classList.remove('hidden');
@@ -426,13 +501,17 @@ function showQuizResult() {
   let msg = pct >= 80 ? 'ยอดเยี่ยมมาก!' : pct >= 60 ? 'ดีมาก!' : pct >= 40 ? 'พัฒนาได้อีก' : 'ต้องทบทวนเนื้อหาเพิ่ม';
   res.innerHTML = `
     <div style="font-size:4rem">${emoji}</div>
+    <div class="result-set">แบบทดสอบ${quizSets[currentSet].name}</div>
     <div class="result-score">${score}/${quizData.length}</div>
     <div class="result-msg">${msg}</div>
     <div class="result-sub">คะแนน ${pct}% — ${pct >= 60 ? 'ผ่าน' : 'ยังไม่ผ่านเกณฑ์ 60%'}</div>
     <div style="height:12px;background:var(--surface2);border-radius:6px;margin:1.5rem 0;overflow:hidden">
       <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:6px;transition:width 1s ease"></div>
     </div>
-    <button class="btn btn-primary" onclick="restartQuiz()">ทำใหม่อีกครั้ง 🔄</button>
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="restartQuiz()">ทำใหม่อีกครั้ง 🔄</button>
+      <button class="btn btn-outline" onclick="switchQuizSet(${otherSet})">ไปทำ${quizSets[otherSet].name} ➜</button>
+    </div>
   `;
 }
 
